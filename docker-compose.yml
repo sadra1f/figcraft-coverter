@@ -1,0 +1,14 @@
+services:
+  converter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: figcraft-converter
+    volumes:
+      - ./input:/workspace/input:ro
+      - ./output:/workspace/output
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
